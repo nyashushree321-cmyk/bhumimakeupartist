@@ -303,3 +303,63 @@ mask:radial-gradient(circle 15px at 240px 0,#0000 97%,#000) top/100% 51% no-repe
 .of-cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 @media(max-width:1000px){.of-asks{grid-template-columns:1fr 1fr}.of-share{grid-template-columns:1fr}}
 @media(max-width:760px){.of-in{grid-template-columns:1fr;-webkit-mask:none;mask:none}.of-stub{flex-direction:row;align-items:center}.of-no{font-size:54px}.of-main{border-left:0;border-top:2px dashed #b08a3e88;padding:26px 24px}.of-go{display:none}.of-asks{grid-template-columns:1fr}}
+
+/* ===== HOME PAGE EXTRA SECTIONS (no arch shapes; each section has its own shape) ===== */
+.hx-sec{padding:92px clamp(22px,7vw,110px)}
+.hx-head{max-width:720px;margin:0 auto 56px;text-align:center}
+.hx-head .section-lead{margin:0 auto}
+.hx-head .section-kicker{justify-content:center}
+.hx-r{opacity:0;transform:translateY(44px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.hx-r.in{opacity:1;transform:none}
+
+/* 1. Bridal classics: tilted polaroid photo + round portrait */
+.hx-classic{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.hx-stack{position:relative;max-width:500px;width:100%;justify-self:center;padding:0 0 90px}
+.hx-stack img:first-child{display:block;width:80%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:8px;border:12px solid #fffaf5;box-shadow:0 28px 55px #0f3d3440;transform:rotate(-3deg);transition:.6s var(--ease)}
+.hx-stack img+img{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:50%;border:8px solid #fffaf5;box-shadow:0 20px 40px #0f3d3455;outline:2px solid #b08a3e;outline-offset:6px;transition:.6s var(--ease)}
+.hx-stack:hover img:first-child{transform:rotate(0)}
+.hx-stack:hover img+img{transform:scale(1.06)}
+.hx-chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.hx-chips span{background:#f3ead6;border-radius:30px;padding:7px 15px;font-size:12px;font-weight:600;color:#7a5a1e}
+
+/* 2. Close-ups: leaf-shaped frames */
+.hx-glow{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.hx-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hx-pair figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4.2;box-shadow:0 26px 55px #0009;border:2px solid #e6c887aa;border-radius:0 130px 0 130px}
+.hx-pair figure:nth-child(2){margin-top:44px;border-radius:130px 0 130px 0}
+.hx-pair img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.hx-pair figure:hover img{transform:scale(1.08)}
+.hx-feat{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.hx-feat li{display:flex;gap:14px;align-items:center;background:#ffffff10;border:1px solid #e6c88740;border-radius:50px;padding:11px 20px 11px 12px;font-size:15px;transition:.4s var(--ease)}
+.hx-feat li:hover{transform:translateX(10px);background:#ffffff1c;border-color:#e6c887}
+.hx-feat b{width:32px;height:32px;border-radius:50%;background:#e6c887;color:#0f3d34;font:600 15px var(--serif);display:grid;place-items:center;flex:none}
+
+/* 3. Full-length showcase: tilted polaroid cards */
+.hx-show{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:start;padding:10px 0 20px}
+.hx-card{position:relative;background:#fffaf5;padding:12px 12px 62px;border-radius:6px;box-shadow:0 20px 44px #0f3d3433;transition:.5s var(--ease);transform:rotate(-2.5deg)}
+.hx-card:nth-child(2){transform:rotate(2deg);margin-top:40px}
+.hx-card:nth-child(3){transform:rotate(-1.5deg)}
+.hx-card:hover{transform:rotate(0) translateY(-10px);z-index:2}
+.hx-card img{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:top;display:block;transition:transform 1s var(--ease)}
+.hx-card .hx-tape{position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:#e6c887aa;transform:rotate(-4deg)}
+.hx-card span{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#0f3d34;font:600 20px var(--serif)}
+.hx-card small{display:block;font:700 9.5px var(--sans);letter-spacing:.2em;color:#a56d35;margin-top:2px}
+
+/* 4. Party glam: cut-corner (octagon) frame */
+.hx-party{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.hx-party-img{position:relative;max-width:470px;width:100%;justify-self:center;filter:drop-shadow(0 30px 40px #000a)}
+.hx-party-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;clip-path:polygon(14% 0,86% 0,100% 11%,100% 89%,86% 100%,14% 100%,0 89%,0 11%)}
+.hx-badge{position:absolute;right:-10px;bottom:34px;z-index:2;background:#e6c887;color:#0f3d34;border-radius:40px;padding:9px 20px;font:italic 600 16px var(--serif);box-shadow:0 12px 26px #0006}
+
+@media(max-width:900px){
+.hx-classic,.hx-glow,.hx-party{grid-template-columns:1fr}
+.hx-show{grid-template-columns:1fr 1fr}
+.hx-card:nth-child(2){margin-top:0}
+.hx-card:nth-child(3){grid-column:1/-1;max-width:340px;justify-self:center}
+.hx-sec{padding:65px 24px}
+}
+@media(max-width:520px){
+.hx-show{grid-template-columns:1fr}.hx-card:nth-child(3){grid-column:auto;max-width:none}
+.hx-pair{gap:12px}.hx-pair figure:nth-child(2){margin-top:28px}
+.hx-badge{right:6px}
+}
