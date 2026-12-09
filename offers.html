@@ -58,114 +58,13 @@
 <div class="lightbox"><button aria-label="Close image">×</button><img src="" alt="Expanded portfolio image"></div>
 <script src="script.js"></script>
 <script>
-/* makes the .reveal sections fade in, even if script.js is an older version */
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-
-  /* Animated background glows + sparkles */
-  const fx = document.createElement('div');
-  fx.className = 'bg-fx';
-  fx.innerHTML = '<i></i><i></i><i></i>';
-  for (let i = 0; i < 14; i++) {
-    const s = document.createElement('b');
-    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 5}s;animation-duration:${4 + Math.random() * 4}s`;
-    fx.appendChild(s);
+/* Fade-in for the .reveal sections only. The menu, header and other effects come from script.js. */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.classList.add('in');
+    io.unobserve(e.target);
   }
-  document.body.prepend(fx);
-
-  /* Progress bar + back to top + sticky header */
-  const bar = document.createElement('div'); bar.className = 'progress';
-  const top = document.createElement('button'); top.className = 'to-top'; top.innerHTML = '↑'; top.setAttribute('aria-label', 'Back to top');
-  document.body.append(bar, top);
-  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-  const header = $('.site-header');
-  const onScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
-    top.classList.toggle('show', scrollY > 500);
-    header && header.classList.toggle('scrolled', scrollY > 40);
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  /* Mobile menu + active link */
-  const toggle = $('.menu-toggle'), nav = $('.main-nav');
-  if (toggle && nav) {
-    toggle.onclick = () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-      toggle.textContent = open ? '✕' : '☰';
-    };
-    $$('a', nav).forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-  }
-  const page = location.pathname.split('/').pop() || 'index.html';
-  $$('.main-nav a:not(.nav-book)').forEach(a => a.classList.toggle('active', a.getAttribute('href') === page));
-
-  /* Scroll reveal (auto-tags elements, so no HTML edits needed) */
-  const groups = ['.service-card', '.gallery-item', '.artist-card', '.offer-card', '.blog-card', '.stat', '.footer-grid>div'];
-  $$('.section-kicker,.section-title,.section-lead,.text-link,.page-hero>*,.form-wrap,.video-panel video').forEach(el => el.classList.add('reveal'));
-  $$('.split').forEach(sp => { const [a, b] = sp.children; a && a.classList.add('reveal', 'left'); b && b.classList.add('reveal', 'right'); });
-  groups.forEach(sel => $$(sel).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', (i % 4) * 0.12 + 's'); }));
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
-
-  /* 3D tilt on cards (desktop only) */
-  if (matchMedia('(hover:hover)').matches) {
-    $$('.service-card,.artist-card,.offer-card').forEach(c => {
-      c.addEventListener('mousemove', e => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-8px)`;
-      });
-      c.addEventListener('mouseleave', () => c.style.transform = '');
-    });
-  }
-
-  /* Hero slider: autoplay, arrows, pause on hover */
-  const track = $('.slider-track');
-  if (track) {
-    let timer;
-    const move = dir => {
-      const step = track.firstElementChild.getBoundingClientRect().width;
-      const end = track.scrollWidth - track.clientWidth;
-      let x = track.scrollLeft + dir * step;
-      if (dir > 0 && track.scrollLeft >= end - 5) x = 0;
-      if (dir < 0 && track.scrollLeft <= 5) x = end;
-      track.scrollTo({ left: x, behavior: 'smooth' });
-    };
-    const play = () => { clearInterval(timer); timer = setInterval(() => move(1), 3500); };
-    $('.slider-btn.prev').onclick = () => { move(-1); play(); };
-    $('.slider-btn.next').onclick = () => { move(1); play(); };
-    track.addEventListener('mouseenter', () => clearInterval(timer));
-    track.addEventListener('mouseleave', play);
-    play();
-  }
-
-  /* Portfolio filters + lightbox */
-  const filters = $$('.filter-btn'), items = $$('.gallery-item');
-  filters.forEach(b => b.addEventListener('click', () => {
-    filters.forEach(x => x.classList.remove('active')); b.classList.add('active');
-    const f = (b.dataset.filter || b.textContent).trim().toLowerCase();
-    items.forEach(it => {
-      const cat = (it.dataset.cat || it.dataset.category || '').toLowerCase();
-      const show = f === 'all' || !cat || cat.includes(f);
-      it.style.display = show ? '' : 'none';
-      if (show) { it.classList.remove('in'); requestAnimationFrame(() => it.classList.add('in')); }
-    });
-  }));
-  const lb = $('.lightbox');
-  if (lb) {
-    const lbImg = $('img', lb);
-    items.forEach(it => it.addEventListener('click', e => {
-      const href = it.getAttribute('href');
-      if (href && href !== '#' && !href.startsWith('javascript')) return; // normal links keep working
-      e.preventDefault(); lbImg.src = $('img', it).src; lb.classList.add('open');
-    }));
-    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('open'); });
-    addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
-  }
-});
+}), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body></html>
